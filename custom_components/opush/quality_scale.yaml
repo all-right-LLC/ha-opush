@@ -10,9 +10,15 @@ rules:
   config-flow: done
   dependency-transparency: done
   docs-actions: done
+  docs-conditions:
+    status: exempt
+    comment: The integration doesn't provide any conditions.
   docs-high-level-description: done
   docs-installation-instructions: done
   docs-removal-instructions: done
+  docs-triggers:
+    status: exempt
+    comment: The integration doesn't provide any triggers.
   entity-event-setup:
     status: exempt
     comment: The entity doesn't subscribe to any events.

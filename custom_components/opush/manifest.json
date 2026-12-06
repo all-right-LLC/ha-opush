@@ -1,13 +1,19 @@
 {
   "domain": "opush",
   "name": "Opush",
-  "codeowners": ["@allright-eric"],
+  "codeowners": [
+    "@allright-eric"
+  ],
   "config_flow": true,
   "documentation": "https://github.com/all-right-LLC/ha-opush",
   "integration_type": "service",
   "iot_class": "cloud_push",
   "issue_tracker": "https://github.com/all-right-LLC/ha-opush/issues",
-  "loggers": ["opush"],
-  "requirements": ["opush-sdk==0.1.0"],
-  "version": "0.1.0"
+  "loggers": [
+    "opush"
+  ],
+  "requirements": [
+    "opush-sdk==0.1.0"
+  ],
+  "version": "0.1.1"
 }
