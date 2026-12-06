@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from collections.abc import Mapping
 from dataclasses import dataclass
+import logging
 import re
 from typing import Any
 
@@ -22,6 +23,8 @@ from .const import (
     HEALTH_TIMEOUT,
     KEY_PATTERN,
 )
+
+_LOGGER = logging.getLogger(__name__)
 
 _KEY_RE = re.compile(KEY_PATTERN)
 
@@ -117,6 +120,11 @@ async def async_check_server(hass: HomeAssistant, server: str) -> bool:
         response = await get_async_client(hass).get(
             f"{server}/healthz", timeout=HEALTH_TIMEOUT, follow_redirects=True
         )
-    except httpx.HTTPError:
+    except httpx.HTTPError as err:
+        _LOGGER.debug("Health check of %s failed: %r", server, err)
         return False
+    if response.status_code != 200:
+        _LOGGER.debug(
+            "Health check of %s returned HTTP %s", server, response.status_code
+        )
     return response.status_code == 200
