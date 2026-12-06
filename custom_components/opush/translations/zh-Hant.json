@@ -1,0 +1,174 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "連接 Opush",
+        "description": "貼上 Opush App「接收」分頁裡的推播網址，或只貼 22 碼的 KEY。團隊頻道的網址（…/c/KEY）也可以。",
+        "data": {
+          "key": "推播 KEY 或推播網址",
+          "server": "伺服器網址",
+          "name": "名稱"
+        },
+        "data_description": {
+          "key": "例如 {example_url}。請當成密碼保管：拿到它的人都能推播給你。",
+          "server": "留空會用 {default_server} 或推播網址裡的伺服器。公司伺服器請填完整網址（含路徑前綴）。",
+          "name": "通知實體顯示的名稱。"
+        }
+      },
+      "reconfigure": {
+        "title": "重新設定 Opush",
+        "description": "修改推播 KEY、伺服器或名稱。",
+        "data": {
+          "key": "推播 KEY 或推播網址",
+          "server": "伺服器網址",
+          "name": "名稱"
+        },
+        "data_description": {
+          "key": "例如 {example_url}。請當成密碼保管：拿到它的人都能推播給你。",
+          "server": "留空會用 {default_server} 或推播網址裡的伺服器。公司伺服器請填完整網址（含路徑前綴）。",
+          "name": "通知實體顯示的名稱。"
+        }
+      }
+    },
+    "error": {
+      "invalid_key": "這不是有效的推播 KEY 或推播網址。KEY 是 22 個英文字母和數字。",
+      "invalid_server": "伺服器網址要以 http:// 或 https:// 開頭。",
+      "cannot_connect": "連線失敗",
+      "unknown": "未預期的錯誤"
+    },
+    "abort": {
+      "already_configured": "這個推播 KEY 已經設定過了。",
+      "reconfigure_successful": "重新設定成功"
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "連不上 Opush 伺服器 {server}。"
+    },
+    "send_failed": {
+      "message": "Opush 回傳錯誤：{error}"
+    },
+    "invalid_request": {
+      "message": "Opush 請求無效：{error}"
+    },
+    "ask_needs_device": {
+      "message": "提問只能送給一台裝置。請選用裝置推播 KEY 的項目，不能用團隊頻道。"
+    },
+    "ask_needs_answer": {
+      "message": "提問需要選項、允許文字回覆，或兩者都有。"
+    }
+  },
+  "selector": {
+    "level": {
+      "options": {
+        "passive": "安靜（不響）",
+        "active": "一般（預設）",
+        "time_sensitive": "具時效性（可突破專注模式）"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "傳送推播",
+      "description": "用 Opush 的完整選項傳送推播。",
+      "fields": {
+        "config_entry_id": {
+          "name": "Opush 項目",
+          "description": "要推播到哪個 Opush 項目。"
+        },
+        "message": {
+          "name": "內容",
+          "description": "推播的內文。"
+        },
+        "title": {
+          "name": "標題",
+          "description": "通知的標題。"
+        },
+        "subtitle": {
+          "name": "副標題",
+          "description": "標題下方的一行字。"
+        },
+        "level": {
+          "name": "等級",
+          "description": "通知要怎麼提醒你。"
+        },
+        "group": {
+          "name": "分組",
+          "description": "在通知中心和收件匣裡把通知分在一起。"
+        },
+        "url": {
+          "name": "網址",
+          "description": "點通知時打開。"
+        },
+        "image": {
+          "name": "圖片",
+          "description": "要附上的圖片網址。"
+        },
+        "sound": {
+          "name": "鈴聲",
+          "description": "鈴聲名稱，例如 chime 或 alarm。"
+        },
+        "id": {
+          "name": "ID",
+          "description": "相同 ID 的推播會取代前一則。撤回時也用它。"
+        },
+        "buttons": {
+          "name": "按鈕",
+          "description": "最多兩個按鈕，每個有標題、網址，和選用的方法（GET 或 POST，在背景送出請求）。"
+        },
+        "call": {
+          "name": "持續響鈴",
+          "description": "鈴聲重複約 30 秒。"
+        },
+        "escalate": {
+          "name": "升級告警",
+          "description": "沒人確認前持續提醒（推播、來電告警、簡訊、電話）。簡訊和電話依方案而定。"
+        }
+      }
+    },
+    "recall": {
+      "name": "撤回推播",
+      "description": "從裝置上移除帶 ID 的推播。也會取消相同 ID 的排程推播或升級告警。",
+      "fields": {
+        "config_entry_id": {
+          "name": "Opush 項目",
+          "description": "要推播到哪個 Opush 項目。"
+        },
+        "id": {
+          "name": "ID",
+          "description": "傳送推播時用的 ID。"
+        }
+      }
+    },
+    "ask": {
+      "name": "提問",
+      "description": "推一個問題到裝置上，並等待回答。",
+      "fields": {
+        "config_entry_id": {
+          "name": "Opush 項目",
+          "description": "要推播到哪個 Opush 項目。"
+        },
+        "title": {
+          "name": "問題",
+          "description": "問題，顯示為通知標題。"
+        },
+        "message": {
+          "name": "說明",
+          "description": "問題下方的補充說明。"
+        },
+        "options": {
+          "name": "選項",
+          "description": "最多四個可選的答案。"
+        },
+        "allow_text": {
+          "name": "允許文字回覆",
+          "description": "允許打字回答。"
+        },
+        "timeout": {
+          "name": "等待時間",
+          "description": "等待回答多久。時間到後問題會從裝置上移除。"
+        }
+      }
+    }
+  }
+}

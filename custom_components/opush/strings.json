@@ -1,0 +1,174 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect Opush",
+        "description": "Paste the push URL from the Opush app (Receive tab), or only its 22-character key. A team channel URL (…/c/KEY) also works.",
+        "data": {
+          "key": "Push key or push URL",
+          "server": "Server URL",
+          "name": "[%key:common::config_flow::data::name%]"
+        },
+        "data_description": {
+          "key": "For example {example_url}. Treat it like a password: anyone with it can send you pushes.",
+          "server": "Leave empty for {default_server}, or for the server in the push URL. Set it for a company server, including its path prefix.",
+          "name": "Shown as the name of the notify entity."
+        }
+      },
+      "reconfigure": {
+        "title": "Reconfigure Opush",
+        "description": "Change the push key, server, or name.",
+        "data": {
+          "key": "Push key or push URL",
+          "server": "Server URL",
+          "name": "[%key:common::config_flow::data::name%]"
+        },
+        "data_description": {
+          "key": "For example {example_url}. Treat it like a password: anyone with it can send you pushes.",
+          "server": "Leave empty for {default_server}, or for the server in the push URL. Set it for a company server, including its path prefix.",
+          "name": "Shown as the name of the notify entity."
+        }
+      }
+    },
+    "error": {
+      "invalid_key": "This isn't a valid push key or push URL. The key has 22 letters and digits.",
+      "invalid_server": "The server URL must start with http:// or https://.",
+      "cannot_connect": "[%key:common::config_flow::error::cannot_connect%]",
+      "unknown": "[%key:common::config_flow::error::unknown%]"
+    },
+    "abort": {
+      "already_configured": "This push key is already set up.",
+      "reconfigure_successful": "[%key:common::config_flow::abort::reconfigure_successful%]"
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Can't reach the Opush server {server}."
+    },
+    "send_failed": {
+      "message": "Opush returned an error: {error}"
+    },
+    "invalid_request": {
+      "message": "Invalid Opush request: {error}"
+    },
+    "ask_needs_device": {
+      "message": "Questions go to one device. Use an entry with a device push key, not a team channel."
+    },
+    "ask_needs_answer": {
+      "message": "A question needs options, allow text, or both."
+    }
+  },
+  "selector": {
+    "level": {
+      "options": {
+        "passive": "Passive (no sound)",
+        "active": "Active (default)",
+        "time_sensitive": "Time sensitive (breaks through Focus)"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "Send push",
+      "description": "Sends a push with all Opush options.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Opush entry",
+          "description": "The Opush entry to push to."
+        },
+        "message": {
+          "name": "Message",
+          "description": "The body of the push."
+        },
+        "title": {
+          "name": "Title",
+          "description": "The notification title."
+        },
+        "subtitle": {
+          "name": "Subtitle",
+          "description": "Line below the title."
+        },
+        "level": {
+          "name": "Level",
+          "description": "How the notification interrupts you."
+        },
+        "group": {
+          "name": "Group",
+          "description": "Groups notifications together in Notification Center and in the inbox."
+        },
+        "url": {
+          "name": "URL",
+          "description": "Opened when you tap the notification."
+        },
+        "image": {
+          "name": "Image",
+          "description": "URL of an image to attach."
+        },
+        "sound": {
+          "name": "Sound",
+          "description": "Sound name, such as chime or alarm."
+        },
+        "id": {
+          "name": "ID",
+          "description": "A push with the same ID replaces the earlier one. Use it with the recall action."
+        },
+        "buttons": {
+          "name": "Buttons",
+          "description": "Up to two buttons, each with a title, a URL, and an optional method (GET or POST) to send the request in the background."
+        },
+        "call": {
+          "name": "Repeat sound",
+          "description": "Repeats the sound for about 30 seconds."
+        },
+        "escalate": {
+          "name": "Escalate",
+          "description": "Keeps alerting (push, call alert, text, phone call) until someone acknowledges. Texts and calls depend on your plan."
+        }
+      }
+    },
+    "recall": {
+      "name": "Recall push",
+      "description": "Removes a push sent with an ID from the devices. Also cancels a scheduled push or an escalating alert with that ID.",
+      "fields": {
+        "config_entry_id": {
+          "name": "[%key:component::opush::services::send::fields::config_entry_id::name%]",
+          "description": "[%key:component::opush::services::send::fields::config_entry_id::description%]"
+        },
+        "id": {
+          "name": "ID",
+          "description": "The ID the push was sent with."
+        }
+      }
+    },
+    "ask": {
+      "name": "Ask a question",
+      "description": "Pushes a question to the device and waits for the answer.",
+      "fields": {
+        "config_entry_id": {
+          "name": "[%key:component::opush::services::send::fields::config_entry_id::name%]",
+          "description": "[%key:component::opush::services::send::fields::config_entry_id::description%]"
+        },
+        "title": {
+          "name": "Question",
+          "description": "The question, shown as the notification title."
+        },
+        "message": {
+          "name": "Details",
+          "description": "More context under the question."
+        },
+        "options": {
+          "name": "Options",
+          "description": "Up to four answers to choose from."
+        },
+        "allow_text": {
+          "name": "Allow text",
+          "description": "Allow a typed answer."
+        },
+        "timeout": {
+          "name": "Timeout",
+          "description": "How long to wait for an answer. The question is removed from the device after that."
+        }
+      }
+    }
+  }
+}

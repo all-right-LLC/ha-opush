@@ -1,0 +1,174 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "连接 Opush",
+        "description": "粘贴 Opush App「接收」标签页里的推送网址，或只粘贴 22 位的 KEY。团队频道的网址（…/c/KEY）也可以。",
+        "data": {
+          "key": "推送 KEY 或推送网址",
+          "server": "服务器网址",
+          "name": "名称"
+        },
+        "data_description": {
+          "key": "例如 {example_url}。请当成密码保管：拿到它的人都能给你发推送。",
+          "server": "留空会用 {default_server} 或推送网址里的服务器。公司服务器请填完整网址（含路径前缀）。",
+          "name": "通知实体显示的名称。"
+        }
+      },
+      "reconfigure": {
+        "title": "重新设置 Opush",
+        "description": "修改推送 KEY、服务器或名称。",
+        "data": {
+          "key": "推送 KEY 或推送网址",
+          "server": "服务器网址",
+          "name": "名称"
+        },
+        "data_description": {
+          "key": "例如 {example_url}。请当成密码保管：拿到它的人都能给你发推送。",
+          "server": "留空会用 {default_server} 或推送网址里的服务器。公司服务器请填完整网址（含路径前缀）。",
+          "name": "通知实体显示的名称。"
+        }
+      }
+    },
+    "error": {
+      "invalid_key": "这不是有效的推送 KEY 或推送网址。KEY 是 22 个英文字母和数字。",
+      "invalid_server": "服务器网址要以 http:// 或 https:// 开头。",
+      "cannot_connect": "连接失败",
+      "unknown": "意外错误"
+    },
+    "abort": {
+      "already_configured": "这个推送 KEY 已经设置过了。",
+      "reconfigure_successful": "重新设置成功"
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "连不上 Opush 服务器 {server}。"
+    },
+    "send_failed": {
+      "message": "Opush 返回错误：{error}"
+    },
+    "invalid_request": {
+      "message": "Opush 请求无效：{error}"
+    },
+    "ask_needs_device": {
+      "message": "提问只能发给一台设备。请选用设备推送 KEY 的条目，不能用团队频道。"
+    },
+    "ask_needs_answer": {
+      "message": "提问需要选项、允许文字回复，或两者都有。"
+    }
+  },
+  "selector": {
+    "level": {
+      "options": {
+        "passive": "安静（不响）",
+        "active": "普通（默认）",
+        "time_sensitive": "时效性（可突破专注模式）"
+      }
+    }
+  },
+  "services": {
+    "send": {
+      "name": "发送推送",
+      "description": "用 Opush 的完整选项发送推送。",
+      "fields": {
+        "config_entry_id": {
+          "name": "Opush 条目",
+          "description": "要推送到哪个 Opush 条目。"
+        },
+        "message": {
+          "name": "内容",
+          "description": "推送的正文。"
+        },
+        "title": {
+          "name": "标题",
+          "description": "通知的标题。"
+        },
+        "subtitle": {
+          "name": "副标题",
+          "description": "标题下方的一行字。"
+        },
+        "level": {
+          "name": "级别",
+          "description": "通知要怎么提醒你。"
+        },
+        "group": {
+          "name": "分组",
+          "description": "在通知中心和收件箱里把通知分在一起。"
+        },
+        "url": {
+          "name": "网址",
+          "description": "点通知时打开。"
+        },
+        "image": {
+          "name": "图片",
+          "description": "要附上的图片网址。"
+        },
+        "sound": {
+          "name": "铃声",
+          "description": "铃声名称，例如 chime 或 alarm。"
+        },
+        "id": {
+          "name": "ID",
+          "description": "相同 ID 的推送会取代前一条。撤回时也用它。"
+        },
+        "buttons": {
+          "name": "按钮",
+          "description": "最多两个按钮，每个有标题、网址，和可选的方法（GET 或 POST，在后台发送请求）。"
+        },
+        "call": {
+          "name": "持续响铃",
+          "description": "铃声重复约 30 秒。"
+        },
+        "escalate": {
+          "name": "升级告警",
+          "description": "没人确认前持续提醒（推送、来电告警、短信、电话）。短信和电话取决于套餐。"
+        }
+      }
+    },
+    "recall": {
+      "name": "撤回推送",
+      "description": "从设备上移除带 ID 的推送。也会取消相同 ID 的定时推送或升级告警。",
+      "fields": {
+        "config_entry_id": {
+          "name": "Opush 条目",
+          "description": "要推送到哪个 Opush 条目。"
+        },
+        "id": {
+          "name": "ID",
+          "description": "发送推送时用的 ID。"
+        }
+      }
+    },
+    "ask": {
+      "name": "提问",
+      "description": "推一个问题到设备上，并等待回答。",
+      "fields": {
+        "config_entry_id": {
+          "name": "Opush 条目",
+          "description": "要推送到哪个 Opush 条目。"
+        },
+        "title": {
+          "name": "问题",
+          "description": "问题，显示为通知标题。"
+        },
+        "message": {
+          "name": "说明",
+          "description": "问题下方的补充说明。"
+        },
+        "options": {
+          "name": "选项",
+          "description": "最多四个可选的答案。"
+        },
+        "allow_text": {
+          "name": "允许文字回复",
+          "description": "允许打字回答。"
+        },
+        "timeout": {
+          "name": "等待时间",
+          "description": "等待回答多久。时间到后问题会从设备上移除。"
+        }
+      }
+    }
+  }
+}

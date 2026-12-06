@@ -1,0 +1,92 @@
+rules:
+  # Bronze
+  action-setup: done
+  appropriate-polling:
+    status: exempt
+    comment: The integration only sends pushes and doesn't poll.
+  brands: done
+  common-modules: done
+  config-flow-test-coverage: done
+  config-flow: done
+  dependency-transparency: done
+  docs-actions: done
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  entity-event-setup:
+    status: exempt
+    comment: The entity doesn't subscribe to any events.
+  entity-unique-id: done
+  has-entity-name: done
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions: done
+  config-entry-unloading: done
+  docs-configuration-parameters:
+    status: exempt
+    comment: The integration has no options flow.
+  docs-installation-parameters: done
+  entity-unavailable:
+    status: exempt
+    comment: The notify entity has no state to lose; failed sends raise errors.
+  integration-owner: done
+  log-when-unavailable:
+    status: exempt
+    comment: Nothing is polled. Setup retries with ConfigEntryNotReady.
+  parallel-updates: done
+  reauthentication-flow:
+    status: exempt
+    comment: Push keys don't expire. A changed key is updated with the reconfigure flow.
+  test-coverage: done
+
+  # Gold
+  devices: done
+  diagnostics: done
+  discovery:
+    status: exempt
+    comment: Opush is a cloud service; there is nothing to discover.
+  discovery-update-info:
+    status: exempt
+    comment: Opush is a cloud service; there is nothing to discover.
+  docs-data-update: todo
+  docs-examples: done
+  docs-known-limitations: todo
+  docs-supported-devices:
+    status: exempt
+    comment: Service integration without physical devices.
+  docs-supported-functions: done
+  docs-troubleshooting: todo
+  docs-use-cases: done
+  dynamic-devices:
+    status: exempt
+    comment: One service device per entry.
+  entity-category:
+    status: exempt
+    comment: The only entity is the primary notify entity.
+  entity-device-class:
+    status: exempt
+    comment: Notify entities have no device class.
+  entity-disabled-by-default:
+    status: exempt
+    comment: The only entity is the primary notify entity.
+  entity-translations:
+    status: exempt
+    comment: The entity uses the device name (the entry title).
+  exception-translations: done
+  icon-translations: done
+  reconfiguration-flow: done
+  repair-issues:
+    status: exempt
+    comment: No repairable issues.
+  stale-devices:
+    status: exempt
+    comment: One device per entry, removed with the entry.
+
+  # Platinum
+  async-dependency: done
+  inject-websession: done
+  strict-typing: done

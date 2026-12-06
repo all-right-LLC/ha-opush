@@ -1,0 +1,108 @@
+send:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: opush
+    message:
+      required: true
+      example: "The garage door is open"
+      selector:
+        text:
+          multiline: true
+    title:
+      example: "Garage"
+      selector:
+        text:
+    subtitle:
+      selector:
+        text:
+    level:
+      selector:
+        select:
+          options:
+            - "passive"
+            - "active"
+            - "time_sensitive"
+          translation_key: level
+    group:
+      example: "home"
+      selector:
+        text:
+    url:
+      example: "https://homeassistant.local:8123/lovelace/0"
+      selector:
+        text:
+          type: url
+    image:
+      example: "https://example.com/snapshot.jpg"
+      selector:
+        text:
+          type: url
+    sound:
+      example: "chime"
+      selector:
+        text:
+    id:
+      example: "garage-door"
+      selector:
+        text:
+    buttons:
+      example: '[{"title": "Close", "url": "https://example.com/close", "method": "POST"}]'
+      selector:
+        object:
+    call:
+      selector:
+        boolean:
+    escalate:
+      selector:
+        boolean:
+
+recall:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: opush
+    id:
+      required: true
+      example: "garage-door"
+      selector:
+        text:
+
+ask:
+  fields:
+    config_entry_id:
+      required: true
+      selector:
+        config_entry:
+          integration: opush
+    title:
+      required: true
+      example: "Close the garage door?"
+      selector:
+        text:
+    message:
+      selector:
+        text:
+          multiline: true
+    options:
+      example: '["Close", "Leave open"]'
+      selector:
+        text:
+          multiple: true
+    allow_text:
+      default: false
+      selector:
+        boolean:
+    timeout:
+      default: 300
+      selector:
+        number:
+          min: 60
+          max: 3600
+          step: 1
+          unit_of_measurement: s
+          mode: box

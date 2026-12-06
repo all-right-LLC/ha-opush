@@ -1,0 +1,4 @@
+pytest-homeassistant-custom-component==0.13.375
+opush-sdk==0.1.0
+pytest-cov
+respx

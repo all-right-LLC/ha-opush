@@ -1,0 +1,13 @@
+{
+  "services": {
+    "send": {
+      "service": "mdi:send"
+    },
+    "recall": {
+      "service": "mdi:message-minus"
+    },
+    "ask": {
+      "service": "mdi:message-question"
+    }
+  }
+}
