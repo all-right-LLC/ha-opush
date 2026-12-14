@@ -254,3 +254,25 @@ async def test_reconfigure_errors_and_duplicate(
     )
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "already_configured"
+
+
+async def test_key_field_is_hidden(
+    hass: HomeAssistant, mock_config_entry: MockConfigEntry
+) -> None:
+    """Test the push key uses a password field in the user and reconfigure steps."""
+    from homeassistant.helpers.selector import TextSelectorType
+
+    def key_type(result) -> str:
+        for marker, selector in result["data_schema"].schema.items():
+            if str(marker) == CONF_KEY:
+                return selector.config["type"]
+        raise AssertionError("key field missing")
+
+    result = await hass.config_entries.flow.async_init(
+        DOMAIN, context={"source": SOURCE_USER}
+    )
+    assert key_type(result) == TextSelectorType.PASSWORD
+
+    mock_config_entry.add_to_hass(hass)
+    result = await mock_config_entry.start_reconfigure_flow(hass)
+    assert key_type(result) == TextSelectorType.PASSWORD

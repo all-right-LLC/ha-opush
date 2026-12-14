@@ -39,7 +39,7 @@ def _schema(defaults: Mapping[str, Any]) -> probatio.Schema:
         {
             probatio.Required(
                 CONF_KEY, default=defaults.get(CONF_KEY, "")
-            ): TextSelector(),
+            ): TextSelector(TextSelectorConfig(type=TextSelectorType.PASSWORD)),
             probatio.Optional(
                 CONF_SERVER,
                 description={"suggested_value": defaults.get(CONF_SERVER)},
