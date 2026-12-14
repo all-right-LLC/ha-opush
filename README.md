@@ -2,6 +2,8 @@
 
 Send push notifications from Home Assistant to your iPhone, Apple Watch, Mac, and Android devices with [Opush](https://opu.sh). Ask a question from an automation and branch on the answer, attach buttons, raise escalating alerts, and recall pushes when they no longer apply.
 
+[![HACS](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
+
 Made by All Right LLC.
 
 ## What it does
@@ -20,12 +22,14 @@ Made by All Right LLC.
 
 ## Installation
 
-### HACS (custom repository)
+### HACS (recommended)
 
-1. In HACS, open the menu (three dots, top right) and choose **Custom repositories**.
-2. Add `https://github.com/all-right-LLC/ha-opush` with the type **Integration**.
-3. Search for **Opush** in HACS and download it.
-4. Restart Home Assistant.
+[![Open your Home Assistant instance and open this repository in HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=all-right-LLC&repository=ha-opush&category=integration)
+
+1. Click the button above, or open HACS and search for **Opush**.
+2. Download it.
+3. Restart Home Assistant.
+4. Go to **Settings > Devices & services > Add integration** and choose **Opush**.
 
 ### Manual
 
